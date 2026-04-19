@@ -1,0 +1,448 @@
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Lora:wght@400;600&family=Poppins:wght@400;500;600&display=swap');
+*{box-sizing:border-box;margin:0;padding:0;}
+.w{font-family:'Poppins',sans-serif;background:#F1EEE9;padding-bottom:3rem;}
+.hdr{background:#42928F;padding:2rem 1.5rem 1.5rem;text-align:center;}
+.hdr .bdg{display:inline-block;background:#C8A56F;color:#2C2C2C;font-size:10px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;padding:4px 14px;border-radius:20px;margin-bottom:12px;}
+.hdr h1{font-family:'Lora',serif;color:#F1EEE9;font-size:26px;font-weight:600;line-height:1.3;margin-bottom:6px;}
+.hdr p{color:#65CFCB;font-size:13px;}
+.pb{background:#2C2C2C;padding:10px 1.5rem;display:flex;align-items:center;gap:10px;}
+.pt{flex:1;height:4px;background:#444;border-radius:4px;overflow:hidden;}
+.pf{height:100%;background:#65CFCB;border-radius:4px;transition:width 0.4s;}
+.pl{font-size:11px;color:#65CFCB;min-width:60px;text-align:right;}
+.bd{padding:1.5rem;max-width:620px;margin:0 auto;}
+.sc{display:none;} .sc.on{display:block;}
+.sl{font-size:10px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:#42928F;margin-bottom:6px;}
+.qt{font-family:'Lora',serif;font-size:19px;color:#2C2C2C;line-height:1.4;margin-bottom:1rem;font-weight:600;}
+.qs{font-size:13px;color:#666;margin-bottom:1.2rem;line-height:1.6;}
+.ops{display:flex;flex-direction:column;gap:10px;}
+.op{background:#fff;border:1.5px solid #ddd;border-radius:12px;padding:14px 16px;cursor:pointer;transition:all 0.2s;font-size:14px;color:#2C2C2C;line-height:1.4;}
+.op:hover{border-color:#42928F;background:#f0fafa;}
+.op.sel{border-color:#42928F;background:#e6f5f5;}
+.op .ol{font-weight:500;display:block;}
+.op .os{font-size:12px;color:#888;display:block;margin-top:2px;}
+.op.sel .os{color:#42928F;}
+.nr{display:flex;justify-content:space-between;align-items:center;margin-top:1.5rem;gap:10px;}
+.bp{background:#42928F;color:#fff;border:none;border-radius:10px;padding:14px 28px;font-family:'Poppins',sans-serif;font-size:14px;font-weight:600;cursor:pointer;transition:background 0.2s;flex:1;}
+.bp:hover{background:#357573;}
+.bp:disabled{background:#aaa;cursor:not-allowed;}
+.bg{background:transparent;color:#42928F;border:1.5px solid #42928F;border-radius:10px;padding:14px 20px;font-family:'Poppins',sans-serif;font-size:14px;font-weight:500;cursor:pointer;transition:all 0.2s;}
+.bg:hover{background:#e6f5f5;}
+.dv{height:1px;background:#ddd;margin:1.5rem 0;}
+.wc{background:#fff;border-radius:16px;padding:2rem;margin-bottom:1.5rem;border:1px solid #e8e4df;}
+.wc h2{font-family:'Lora',serif;font-size:22px;color:#2C2C2C;margin-bottom:8px;font-weight:600;}
+.wc p{font-size:14px;color:#555;line-height:1.7;margin-bottom:10px;}
+.wyg{background:#F1EEE9;border-radius:10px;padding:14px 16px;margin-top:1rem;}
+.wyg p{font-size:12px;font-weight:600;color:#42928F;text-transform:uppercase;letter-spacing:1px;margin-bottom:8px;}
+.wyg ul{list-style:none;}
+.wyg li{font-size:13px;color:#2C2C2C;padding:4px 0;display:flex;align-items:flex-start;gap:8px;}
+.wyg li::before{content:'';width:6px;height:6px;background:#C8A56F;border-radius:50%;margin-top:6px;flex-shrink:0;}
+.ni{width:100%;padding:14px 16px;border:1.5px solid #ddd;border-radius:12px;font-family:'Poppins',sans-serif;font-size:15px;color:#2C2C2C;background:#fff;outline:none;transition:border-color 0.2s;margin-bottom:4px;}
+.ni:focus{border-color:#42928F;}
+.ta{width:100%;padding:14px 16px;border:1.5px solid #ddd;border-radius:12px;font-family:'Poppins',sans-serif;font-size:14px;color:#2C2C2C;background:#fff;outline:none;transition:border-color 0.2s;resize:vertical;min-height:90px;line-height:1.6;}
+.ta:focus{border-color:#42928F;}
+.ih{font-size:11px;color:#999;margin-top:4px;margin-bottom:12px;}
+.og{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.ob{background:#fff;border:1.5px solid #ddd;border-radius:12px;padding:16px 12px;text-align:center;cursor:pointer;transition:all 0.2s;}
+.ob:hover{border-color:#42928F;background:#f0fafa;}
+.ob.sel{border-color:#42928F;background:#e6f5f5;}
+.ob .oi{font-size:22px;margin-bottom:6px;display:block;}
+.ob .on{font-size:13px;font-weight:600;color:#2C2C2C;display:block;}
+.ob .od{font-size:11px;color:#888;display:block;margin-top:2px;}
+.cr{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:8px;}
+.cb{background:#fff;border:1.5px solid #ddd;border-radius:8px;padding:10px 4px;text-align:center;cursor:pointer;font-family:'Poppins',sans-serif;font-size:11px;color:#555;transition:all 0.2s;}
+.cb:hover{border-color:#42928F;}
+.cb.sel{border-color:#42928F;background:#e6f5f5;color:#42928F;font-weight:600;}
+.cb .cn{font-size:18px;font-weight:600;display:block;color:#2C2C2C;}
+.cb.sel .cn{color:#42928F;}
+.rh{background:#2C2C2C;border-radius:16px;padding:1.5rem;margin-bottom:1.5rem;text-align:center;}
+.rh .bdg{display:inline-block;background:#C8A56F;color:#2C2C2C;font-size:10px;font-weight:600;letter-spacing:1px;text-transform:uppercase;padding:4px 12px;border-radius:20px;margin-bottom:10px;}
+.rh h2{font-family:'Lora',serif;color:#F1EEE9;font-size:20px;font-weight:600;margin-bottom:6px;}
+.rh p{font-size:13px;color:#65CFCB;}
+.scc{background:#fff;border-radius:16px;padding:1.5rem;margin-bottom:1rem;border:1px solid #e8e4df;}
+.scc h3{font-family:'Lora',serif;font-size:16px;color:#2C2C2C;margin-bottom:1rem;font-weight:600;}
+.gr{margin-bottom:12px;}
+.gt{display:flex;justify-content:space-between;margin-bottom:5px;}
+.gn{font-size:13px;font-weight:500;color:#2C2C2C;}
+.gp{font-size:12px;color:#888;}
+.gtr{height:6px;background:#F1EEE9;border-radius:4px;overflow:hidden;}
+.gf{height:100%;border-radius:4px;transition:width 1s;}
+.fd{background:#E24B4A;}.fw{background:#C8A56F;}.fo{background:#42928F;}
+.pgc{background:#42928F;border-radius:16px;padding:1.5rem;margin-bottom:1rem;}
+.pgc .lbl{font-size:10px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:#65CFCB;margin-bottom:6px;}
+.pgc h3{font-family:'Lora',serif;font-size:18px;font-weight:600;margin-bottom:8px;color:#fff;}
+.pgc p{font-size:13px;color:#e0f7f7;line-height:1.6;}
+.plc{background:#fff;border-radius:16px;padding:1.5rem;margin-bottom:1rem;border:1px solid #e8e4df;}
+.plc h3{font-family:'Lora',serif;font-size:16px;color:#2C2C2C;margin-bottom:1rem;font-weight:600;}
+.pw{margin-bottom:1rem;padding-bottom:1rem;border-bottom:1px solid #f0ede8;}
+.pw:last-child{border-bottom:none;margin-bottom:0;padding-bottom:0;}
+.pwl{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:1px;color:#C8A56F;margin-bottom:4px;}
+.pwt{font-size:14px;font-weight:600;color:#2C2C2C;margin-bottom:4px;}
+.pwd{font-size:13px;color:#666;line-height:1.6;}
+.pwa{background:#F1EEE9;border-radius:8px;padding:10px 12px;margin-top:8px;font-size:12px;color:#42928F;font-weight:600;line-height:1.5;}
+.rcc{background:#2C2C2C;border-radius:16px;padding:1.5rem;margin-bottom:1rem;}
+.rcc .lbl{font-size:10px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:#C8A56F;margin-bottom:6px;}
+.rcc h3{font-family:'Lora',serif;font-size:18px;color:#F1EEE9;font-weight:600;margin-bottom:8px;}
+.rcc p{font-size:13px;color:#aaa;line-height:1.6;margin-bottom:12px;}
+.ds h4{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:1px;color:#65CFCB;margin-bottom:8px;}
+.tp{display:inline-block;background:#3a3a3a;border:1px solid #65CFCB;color:#e0f0f0;font-size:12px;font-weight:500;padding:5px 12px;border-radius:20px;margin:3px;cursor:pointer;transition:all 0.2s;}
+.tp:hover{background:#42928F;color:#fff;border-color:#42928F;}
+.tm{display:none;background:#fff;border:1.5px solid #42928F;border-radius:12px;padding:1rem;margin-top:10px;}
+.tm.on{display:block;}
+.tm h5{font-size:14px;font-weight:600;color:#42928F;margin-bottom:6px;}
+.tm p{font-size:13px;color:#444;line-height:1.6;}
+.tm .ex{background:#F1EEE9;border-radius:8px;padding:8px 12px;margin-top:8px;font-size:12px;color:#555;font-style:italic;}
+.rfb{background:#fff;border-radius:16px;padding:1.5rem;margin-bottom:1rem;border:1px solid #e8e4df;}
+.rfb h3{font-family:'Lora',serif;font-size:16px;color:#2C2C2C;margin-bottom:1rem;font-weight:600;}
+.sb{background:#F1EEE9;border-radius:8px;padding:10px 14px;margin-bottom:10px;border-left:3px solid #C8A56F;}
+.sb .sl2{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:1px;color:#C8A56F;margin-bottom:4px;}
+.sb p{font-size:13px;color:#555;font-style:italic;line-height:1.6;}
+.ctac{background:#2C2C2C;border-radius:16px;padding:1.5rem;text-align:center;margin-top:1.5rem;}
+.ctac h3{font-family:'Lora',serif;color:#F1EEE9;font-size:18px;font-weight:600;margin-bottom:6px;}
+.ctac .cp{font-size:13px;color:#aaa;margin-bottom:1.2rem;line-height:1.6;}
+.btng{display:block;width:100%;background:#C8A56F;color:#2C2C2C;border:none;border-radius:10px;padding:14px 28px;font-family:'Poppins',sans-serif;font-size:14px;font-weight:600;cursor:pointer;text-align:center;text-decoration:none;line-height:1.4;margin-bottom:10px;}
+.btng:hover{background:#b8944f;}
+.btnt{display:block;width:100%;background:#42928F;color:#fff;border:none;border-radius:10px;padding:14px 28px;font-family:'Poppins',sans-serif;font-size:14px;font-weight:600;cursor:pointer;text-align:center;}
+.btnt:hover{background:#357573;}
+.bdvd{font-size:11px;color:#666;text-align:center;margin:8px 0;}
+.cfm{display:none;background:#42928F;color:#fff;border-radius:8px;padding:10px 14px;font-size:13px;font-weight:500;margin-top:10px;text-align:center;}
+.cfm.on{display:block;}
+</style>
+
+<div class="w">
+<div class="hdr">
+  <div class="bdg">Passive Income & Prosperity Mentorship</div>
+  <h1>Not Selling Yet</h1>
+  <p>The diagnostic tool that tells you why and what to do next</p>
+</div>
+<div class="pb">
+  <div class="pt"><div class="pf" id="pf" style="width:0%"></div></div>
+  <div class="pl" id="pl">Step 1 of 6</div>
+</div>
+<div class="bd">
+
+<div class="sc on" id="s0">
+  <div class="wc">
+    <h2>You built something. Now let's figure out why it's not selling.</h2>
+    <p>This is not about building something new. It is about diagnosing what is already in your business and finding the exact gap keeping it from generating income.</p>
+    <p>Answer honestly. You will walk away with your Sales Gap Score, a personalized 30-day plan, a product positioning recommendation, and key terms tied to your specific gap.</p>
+    <div class="wyg">
+      <p>What you get at the end</p>
+      <ul>
+        <li>Your Sales Gap Score across 5 categories</li>
+        <li>Your primary gap with a plain explanation</li>
+        <li>A personalized 30-day fix-it plan with weekly action steps</li>
+        <li>A product positioning recommendation for your offer type</li>
+        <li>Key terms and definitions tied to your exact gap</li>
+      </ul>
+    </div>
+  </div>
+  <div class="sl" style="margin-bottom:6px;">First, let's make this personal</div>
+  <div class="qt" style="font-size:17px;">What is your first name?</div>
+  <input class="ni" id="nm" type="text" placeholder="Type your first name here" oninput="chkNm()"/>
+  <p class="ih">Used to personalize your results throughout the tool.</p>
+  <button class="bp" id="b0" disabled onclick="go('s1');pr(1,6)">Let's Get Into It</button>
+</div>
+
+<div class="sc" id="s1">
+  <div class="sl">Step 1 of 6 — Your Offer</div>
+  <div class="qt">What are you trying to sell right now?</div>
+  <p class="qs">Choose the one that best describes what you have in your business today.</p>
+  <div class="og">
+    <div class="ob" onclick="pickO(this,'digital')"><span class="oi">&#128196;</span><span class="on">Digital Product</span><span class="od">Ebook, course, toolkit, template</span></div>
+    <div class="ob" onclick="pickO(this,'coaching')"><span class="oi">&#127775;</span><span class="on">Coaching or Mentorship</span><span class="od">1:1, group, or packages</span></div>
+    <div class="ob" onclick="pickO(this,'pod')"><span class="oi">&#128722;</span><span class="on">Print on Demand</span><span class="od">Shop, products, designs</span></div>
+    <div class="ob" onclick="pickO(this,'service')"><span class="oi">&#128187;</span><span class="on">Service or Retainer</span><span class="od">Done-for-you, consulting</span></div>
+  </div>
+  <div style="margin-top:1.2rem;">
+    <div class="sl">Tell us about your offer</div>
+    <div class="qt" style="font-size:16px;">What is the name of your offer and what does it help people do?</div>
+    <textarea class="ta" id="od" placeholder="Example: I have an ebook called The Visibility Blueprint. It helps women over 40 get found on Pinterest without showing their face." oninput="chkO()"></textarea>
+    <p class="ih">Be as specific as you can. Your results will be tailored to what you write here.</p>
+  </div>
+  <div class="nr">
+    <button class="bg" onclick="go('s0');pr(0,6)">Back</button>
+    <button class="bp" id="b1" disabled onclick="go('s2');pr(2,6)">Next</button>
+  </div>
+</div>
+
+<div class="sc" id="s2">
+  <div class="sl">Step 2 of 6 — Offer Clarity & Pricing</div>
+  <div class="qt">How clearly can you describe what your offer does in one sentence?</div>
+  <p class="qs">Be honest. This is about what you can say out loud, not what you wrote on your sales page.</p>
+  <div class="cr" id="rc1">
+    <div class="cb" onclick="pickC(this,'oc',1,'rc1')"><span class="cn">1</span>Not at all</div>
+    <div class="cb" onclick="pickC(this,'oc',2,'rc1')"><span class="cn">2</span>Struggling</div>
+    <div class="cb" onclick="pickC(this,'oc',3,'rc1')"><span class="cn">3</span>Sort of</div>
+    <div class="cb" onclick="pickC(this,'oc',4,'rc1')"><span class="cn">4</span>Pretty well</div>
+    <div class="cb" onclick="pickC(this,'oc',5,'rc1')"><span class="cn">5</span>Crystal clear</div>
+  </div>
+  <div class="dv"></div>
+  <div class="sl">Pricing</div>
+  <div class="qt">How confident are you that your price matches what your audience is willing to pay?</div>
+  <div class="cr" id="rc2">
+    <div class="cb" onclick="pickC(this,'pr2',1,'rc2')"><span class="cn">1</span>Not sure</div>
+    <div class="cb" onclick="pickC(this,'pr2',2,'rc2')"><span class="cn">2</span>Guessed it</div>
+    <div class="cb" onclick="pickC(this,'pr2',3,'rc2')"><span class="cn">3</span>Maybe</div>
+    <div class="cb" onclick="pickC(this,'pr2',4,'rc2')"><span class="cn">4</span>Fairly sure</div>
+    <div class="cb" onclick="pickC(this,'pr2',5,'rc2')"><span class="cn">5</span>Very sure</div>
+  </div>
+  <div class="dv"></div>
+  <div class="sl">In your own words</div>
+  <div class="qt" style="font-size:16px;">What have you already tried to sell or promote this offer? What happened?</div>
+  <textarea class="ta" id="td" placeholder="Example: I posted about it three times on Instagram, sent one email, and got two clicks but no sales." oninput="chkQ1()"></textarea>
+  <p class="ih">No judgment here. This helps your results reflect your real situation.</p>
+  <div class="nr">
+    <button class="bg" onclick="go('s1');pr(1,6)">Back</button>
+    <button class="bp" id="b2" disabled onclick="go('s3');pr(3,6)">Next</button>
+  </div>
+</div>
+
+<div class="sc" id="s3">
+  <div class="sl">Step 3 of 6 — Messaging & Visibility</div>
+  <div class="qt">When you talk about your offer online, how would you describe the response you get?</div>
+  <div class="ops" id="om">
+    <div class="op" onclick="pickA(this,'mg',1,'om')"><span class="ol">Crickets. Almost no one responds or engages.</span><span class="os">People see it but don't react at all</span></div>
+    <div class="op" onclick="pickA(this,'mg',2,'om')"><span class="ol">Some likes or nice comments but no buyers.</span><span class="os">People seem to like it but don't buy</span></div>
+    <div class="op" onclick="pickA(this,'mg',3,'om')"><span class="ol">People ask questions but still don't purchase.</span><span class="os">Interested but not converting</span></div>
+    <div class="op" onclick="pickA(this,'mg',4,'om')"><span class="ol">Occasional buyers but nothing consistent.</span><span class="os">A sale here and there</span></div>
+  </div>
+  <div class="dv"></div>
+  <div class="sl">Visibility</div>
+  <div class="qt">How often are you actively putting your offer in front of people?</div>
+  <div class="ops" id="ov">
+    <div class="op" onclick="pickA(this,'vi',1,'ov')"><span class="ol">Rarely. I post about it when I remember.</span></div>
+    <div class="op" onclick="pickA(this,'vi',2,'ov')"><span class="ol">A few times a month with no real strategy.</span></div>
+    <div class="op" onclick="pickA(this,'vi',3,'ov')"><span class="ol">Weekly but not consistently or intentionally.</span></div>
+    <div class="op" onclick="pickA(this,'vi',4,'ov')"><span class="ol">Consistently, multiple times per week with a plan.</span></div>
+  </div>
+  <div class="dv"></div>
+  <div class="sl">In your own words</div>
+  <div class="qt" style="font-size:16px;">Where are you currently showing up to promote this offer and how is it going?</div>
+  <textarea class="ta" id="vd" placeholder="Example: I have a Facebook group and I post there but I don't think my ideal client is in there. I haven't tried YouTube yet." oninput="chkQ2()"></textarea>
+  <p class="ih">Be specific about the platforms. This shapes your action plan.</p>
+  <div class="nr">
+    <button class="bg" onclick="go('s2');pr(2,6)">Back</button>
+    <button class="bp" id="b3" disabled onclick="go('s4');pr(4,6)">Next</button>
+  </div>
+</div>
+
+<div class="sc" id="s4">
+  <div class="sl">Step 4 of 6 — Conversion</div>
+  <div class="qt">Where do you send people when they want to learn more about your offer?</div>
+  <div class="ops" id="ocv">
+    <div class="op" onclick="pickA(this,'cv',1,'ocv')"><span class="ol">I tell them to DM me or send them to my bio.</span><span class="os">No dedicated sales page</span></div>
+    <div class="op" onclick="pickA(this,'cv',2,'ocv')"><span class="ol">I have a sales page but I'm not sure it's working.</span><span class="os">Something is there but may not be converting</span></div>
+    <div class="op" onclick="pickA(this,'cv',3,'ocv')"><span class="ol">I have a full funnel with a landing page and emails.</span><span class="os">Set up but not getting results</span></div>
+    <div class="op" onclick="pickA(this,'cv',4,'ocv')"><span class="ol">I have a funnel and it converts sometimes.</span><span class="os">Working but inconsistent</span></div>
+  </div>
+  <div class="dv"></div>
+  <div class="sl">Follow Through</div>
+  <div class="qt">Do you follow up with people who show interest but don't buy?</div>
+  <div class="ops" id="ofu">
+    <div class="op" onclick="pickA(this,'fu',1,'ofu')"><span class="ol">No. I don't have a follow-up system.</span></div>
+    <div class="op" onclick="pickA(this,'fu',2,'ofu')"><span class="ol">Sometimes I reach out manually but not consistently.</span></div>
+    <div class="op" onclick="pickA(this,'fu',3,'ofu')"><span class="ol">I have an email sequence but it is not doing much.</span></div>
+    <div class="op" onclick="pickA(this,'fu',4,'ofu')"><span class="ol">Yes. I have a system and it brings people back.</span></div>
+  </div>
+  <div class="dv"></div>
+  <div class="sl">In your own words</div>
+  <div class="qt" style="font-size:16px;">What do you think is the biggest reason people are not completing the purchase?</div>
+  <textarea class="ta" id="cd" placeholder="Example: I think my sales page is confusing. People click the link but I don't think they understand what they're getting." oninput="chkQ3()"></textarea>
+  <p class="ih">Your honest guess here is one of the most valuable inputs in this whole tool.</p>
+  <div class="nr">
+    <button class="bg" onclick="go('s3');pr(3,6)">Back</button>
+    <button class="bp" id="b4" disabled onclick="go('s5');pr(5,6)">Next</button>
+  </div>
+</div>
+
+<div class="sc" id="s5">
+  <div class="sl">Step 5 of 6 — Final Check</div>
+  <div class="qt">One last question before your results.</div>
+  <p class="qs">This one often reveals the real gap faster than anything else.</p>
+  <div class="qt" style="font-size:16px;">If you had to guess, what is the number one reason your offer is not selling yet?</div>
+  <textarea class="ta" id="gd" placeholder="Example: Honestly I think it's me. I'm not promoting it consistently and I get scared to put the price out there." style="min-height:110px;" oninput="chkQ4()"></textarea>
+  <p class="ih">No wrong answers. Write whatever comes to mind first.</p>
+  <div class="dv"></div>
+  <div class="qt" style="font-size:16px;">What would consistent sales of this offer change for you?</div>
+  <textarea class="ta" id="wd" placeholder="Example: It would let me stop taking on client work I don't enjoy and finally focus on the business I actually want." style="min-height:90px;" oninput="chkQ4()"></textarea>
+  <p class="ih">This becomes your why inside your 30-day plan.</p>
+  <div class="nr">
+    <button class="bg" onclick="go('s4');pr(4,6)">Back</button>
+    <button class="bp" id="b5" disabled onclick="build()">Get My Results</button>
+  </div>
+</div>
+
+<div class="sc" id="s6">
+  <div class="rh">
+    <div class="bdg">Your Diagnosis Is Ready</div>
+    <h2 id="rt">Your Sales Gap Report</h2>
+    <p id="rs">Based on your answers, here is exactly where to focus first.</p>
+  </div>
+  <div id="rf"></div>
+  <div class="scc"><h3>Your Sales Gap Score</h3><div id="sd"></div></div>
+  <div class="pgc"><div class="lbl">Your Primary Gap</div><h3 id="pt"></h3><p id="pd"></p></div>
+  <div class="plc"><h3 id="plt">Your 30-Day Fix-It Plan</h3><div id="pld"></div></div>
+  <div class="rcc">
+    <div class="lbl">Product Positioning Recommendation</div>
+    <h3 id="post"></h3><p id="posd"></p>
+    <div class="ds">
+      <h4>Key terms for your gap</h4>
+      <div id="tps"></div>
+      <div class="tm" id="tmd"><h5 id="tmt"></h5><p id="tmd2"></p><div class="ex" id="tme"></div></div>
+    </div>
+  </div>
+  <div class="ctac">
+    <h3>Drop your questions in the mentorship</h3>
+    <p id="ctap">Bring this plan into the community and drop your questions — or copy your full plan to take it anywhere you work.</p>
+    <a class="btng" href="https://www.skool.com/passive-income-passports-2203/about" target="_blank">Take This to the Community &#8599;</a>
+    <div class="bdvd">or</div>
+    <button class="btnt" onclick="doCopy()">Copy My Plan to Clipboard</button>
+    <div class="cfm" id="cfm">Your plan has been copied. Paste it anywhere you work.</div>
+  </div>
+  <div style="margin-top:1rem;text-align:center;">
+    <button class="bg" onclick="reset()" style="width:100%">Start Over</button>
+  </div>
+</div>
+
+</div>
+</div>
+
+<script>
+var S={ot:null,oc:0,pr2:0,mg:0,vi:0,cv:0,fu:0};
+var nm='',gap='',pt='';
+
+var TR={
+  'Offer Clarity':[
+    {n:'Value proposition',d:'A one-sentence statement that explains what your offer does, who it is for, and why someone should care.',e:'Example: "I help corporate women over 40 land flexible remote roles using a proven 6-week system."'},
+    {n:'Transformation statement',d:'The before-and-after summary of your offer. Where does your client start and where do they end up?',e:'Example: "Before: overwhelmed with ideas. After: a launched digital product generating passive income."'},
+    {n:'Niche specificity',d:'How narrowly defined your target audience is. The more specific, the easier it is to sell.',e:'Example: "Women over 40" is a niche. "Black women over 45 leaving corporate" is a more specific niche.'}
+  ],
+  'Messaging':[
+    {n:'Pain-first copy',d:'Leading your marketing with the problem your audience is already feeling before you introduce the solution.',e:'Example: Start with "You have a course sitting in a Google doc..." before you say what you sell.'},
+    {n:'Social proof',d:'Evidence that your offer works. Testimonials, screenshots, client wins, results.',e:'Example: A client saying "I made my first $500 in 30 days" is more powerful than any description.'},
+    {n:'Call to action',d:'The specific next step you ask your audience to take. One clear ask per piece of content.',e:'Example: "Grab the link in the description" is a CTA. "Follow me for more tips" is not.'}
+  ],
+  'Visibility':[
+    {n:'Content cadence',d:'How often and consistently you publish content that promotes or supports your offer.',e:'Example: One YouTube video per week with a consistent CTA builds visibility over time.'},
+    {n:'Evergreen content',d:'Content that continues to drive traffic and sales long after it is published.',e:'Example: A Pinterest pin about passive income for women over 40 can generate clicks two years from now.'},
+    {n:'Search-based platform',d:'A platform where people actively search for what you sell, like YouTube, Pinterest, and Google.',e:'Example: A YouTube video titled "How to create a digital product from your experience" will be found by people searching that phrase.'}
+  ],
+  'Pricing':[
+    {n:'Price anchoring',d:'Presenting a higher price first so your actual price feels more accessible by comparison.',e:'Example: Showing your $197 toolkit before your $27 ebook makes the ebook feel like an easy yes.'},
+    {n:'Price ladder',d:'A sequence of offers at increasing price points that guide your customer from free to your highest offer.',e:'Example: Free quiz → $27 ebook → $197 toolkit → $27/month membership → coaching.'},
+    {n:'Perceived value',d:'How much your audience believes your offer is worth, which may be different from your actual price.',e:'Example: A $197 toolkit that looks professional and complete feels worth the price. A plain PDF with no design does not.'}
+  ],
+  'Conversion':[
+    {n:'Sales page',d:'A dedicated page designed to explain your offer and convert visitors into buyers.',e:'Example: A page with your offer name, what is inside, who it is for, and a buy button.'},
+    {n:'Email sequence',d:'A series of automated emails sent to new subscribers to build trust and guide them toward purchasing.',e:'Example: A 5-email sequence that welcomes, teaches, shares a client win, handles objections, and makes the offer.'},
+    {n:'Conversion rate',d:'The percentage of people who take action compared to how many saw the offer.',e:'Example: If 100 people visit your sales page and 3 buy, your conversion rate is 3%.'}
+  ]
+};
+
+var PL={
+  'Offer Clarity':[
+    {w:'Week 1',t:'Write your one-sentence value proposition',d:'Use this formula: I help [who] do [what] so they can [outcome]. Say it out loud. If it sounds confusing, simplify it until a stranger immediately gets it.',a:'Action: Write your value proposition today and post it in the community for feedback.'},
+    {w:'Week 2',t:'Clarify your transformation',d:'Write out exactly where your buyer is before they get your offer and exactly where they are after. This becomes your headline and the foundation of all your marketing copy.',a:'Action: Write your before-and-after transformation in two sentences.'},
+    {w:'Week 3',t:'Audit your sales page against your clarity statement',d:'Read your sales page as if you are a stranger. Does it match what you wrote in weeks one and two? Fix every sentence that describes what is inside instead of what changes for the buyer.',a:'Action: Find three sentences on your sales page that describe features and rewrite them as outcomes.'},
+    {w:'Week 4',t:'Test your clarity with three real people',d:'Tell three people who do not know your business what your offer does. If they cannot explain it back to you, you have more simplifying to do.',a:'Action: Test your description with one person this week and note what confused them.'}
+  ],
+  'Messaging':[
+    {w:'Week 1',t:'Identify the one pain point your offer solves',d:'Stop talking about features. Start leading with the problem. Write three pieces of content this week that open with the pain before the solution.',a:'Action: Write one post or email this week that opens with the exact frustration your buyer feels right now.'},
+    {w:'Week 2',t:'Collect or create one piece of social proof',d:'Reach out to a past buyer or client and ask for a one-paragraph testimonial. If you have no buyers yet, document your own result or transformation.',a:'Action: Send one message to a past buyer or client today and ask for their honest feedback.'},
+    {w:'Week 3',t:'Rewrite your offer description using pain-first copy',d:'Take your current sales page or social bio and rewrite it starting with the problem your audience is already feeling right now.',a:'Action: Rewrite your bio or sales page headline this week using pain-first language.'},
+    {w:'Week 4',t:'Add one clear call to action to every piece of content',d:'Every post, video, and email should end with one specific ask. Not follow me. Not like this post. One direct action toward your offer with a link.',a:'Action: Audit your last five posts and add a direct CTA to any that are missing one.'}
+  ],
+  'Visibility':[
+    {w:'Week 1',t:'Commit to one platform and one posting cadence',d:'Pick the one platform where your ideal buyer already spends time. Set a realistic schedule you can maintain for 90 days without burning out.',a:'Action: Write down your platform and your posting days this week. Put them in your calendar.'},
+    {w:'Week 2',t:'Create three pieces of evergreen content about your offer',d:'Write or record content that answers a question your ideal buyer is already searching for. These should work for you long after the day you post them.',a:'Action: Identify three questions your ideal buyer types into search and create one piece of content for each.'},
+    {w:'Week 3',t:'Mention your offer in every piece of content you publish',d:'You cannot sell something you are not talking about. Practice weaving your offer naturally into content without it feeling like a hard sell.',a:'Action: Go back through your last three posts and add a single sentence that mentions your offer.'},
+    {w:'Week 4',t:'Track where your traffic is actually coming from',d:'Look at your analytics this week. Where are people finding you right now? Double down on what is already working and stop putting energy into what is not.',a:'Action: Pull your analytics and write down your top traffic source. Commit to doubling your presence there.'}
+  ],
+  'Pricing':[
+    {w:'Week 1',t:'Research what similar offers sell for in your market',d:'Look at three to five peers or competitors. Note their price points. You are not copying them. You are calibrating your own confidence and positioning.',a:'Action: Find three offers similar to yours and write down their prices and what is included.'},
+    {w:'Week 2',t:'Build or review your price ladder',d:'Make sure you have an entry point offer under $30, a mid-tier offer, and a flagship offer. If any step is missing, identify it and plan it this week.',a:'Action: Draw out your price ladder. Identify the gap and decide what fills it.'},
+    {w:'Week 3',t:'Add price anchoring to your sales page',d:'Show your higher-priced offer or the full value of what is inside before you reveal the actual price so your price point feels like the smart choice.',a:'Action: Add a value stack or comparison element to your sales page before the price reveal.'},
+    {w:'Week 4',t:'Test a price adjustment or a time-sensitive bonus',d:'Sometimes a low price signals low value. Test raising your price or adding a limited bonus to see if perceived value and conversion improve.',a:'Action: Add one bonus to your current offer this week and note whether inquiries increase.'}
+  ],
+  'Conversion':[
+    {w:'Week 1',t:'Audit your sales page for the five conversion elements',d:'Check that your page has a clear headline, a who-it-is-for statement, what is inside, a transformation statement, and a buy button visible before the first scroll.',a:'Action: Go through your sales page today with these five questions and fix the first thing that is missing.'},
+    {w:'Week 2',t:'Set up or improve your welcome email sequence',d:'New subscribers should receive at least three emails in their first week. A welcome email, a teaching email with real value, and a soft offer with a direct link.',a:'Action: Write or improve your first three welcome emails this week. Keep each one under 300 words.'},
+    {w:'Week 3',t:'Add a follow-up sequence for people who looked but did not buy',d:'If someone shows interest and does not purchase, they need a reason to come back. Write two emails that address the top objection and create a gentle reason to decide.',a:'Action: Write one follow-up email this week that addresses your buyer\'s most common hesitation.'},
+    {w:'Week 4',t:'Walk through your own checkout as a buyer',d:'Go through your entire purchase process yourself. Is it easy? Is there friction? Every unnecessary click is a place where she can talk herself out of completing the purchase.',a:'Action: Complete your own checkout today. Write down every point of confusion you find and fix one of them.'}
+  ]
+};
+
+var PR={
+  'Offer Clarity':{digital:{t:'Reposition before you relaunch',d:'Your offer may be solid but the packaging is creating confusion. Before spending more time on marketing, go back to the offer itself. Sharpen the transformation, simplify the name, and make the outcome undeniable. Then relaunch to your existing audience first.'},coaching:{t:'Get specific about who this is for and what changes',d:'Coaching is a crowded space. The clearer you are about the exact person you serve and the exact result they walk away with, the easier it is for the right person to say yes immediately.'},pod:{t:'Connect your products to a clear audience identity',d:'Print on demand sells when buyers feel seen. Make sure your designs and descriptions speak directly to a specific type of person, not everyone who might stumble across your shop.'},service:{t:'Package your service into a named, defined offer',d:'Vague retainers and unclear service descriptions slow down sales. Give your service a name, a defined scope, and a clear deliverable so buyers know exactly what they are getting before they ask.'}},
+  'Messaging':{digital:{t:'Stop describing features and start selling the transformation',d:'Your messaging is likely describing what is inside the product instead of what life looks like after buying it. Rewrite your content to lead with the pain and end with the possibility.'},coaching:{t:'Lead with results, not your credentials',d:'Your audience does not care as much about your background as they care about what happens to them. Put client wins and transformation language front and center in everything you publish.'},pod:{t:'Tell a story around your products',d:'POD shops that sell are the ones where the product feels like it means something. Add context, a story, or a reason behind each design that connects emotionally with your specific buyer.'},service:{t:'Speak to the outcome, not the process',d:'Buyers of services want to know what problem gets solved, not how you solve it. Shift your messaging from here is what I do to here is what you will have when we are done.'}},
+  'Visibility':{digital:{t:'Your offer cannot sell if no one sees it',d:'This is a volume and consistency problem. You need to be talking about your offer more often and in more places. Commit to one search-based platform and show up with intention every single week.'},coaching:{t:'You need to be seen regularly by the right people',d:'Coaching clients buy from people they trust, and trust comes from consistency. Show up on one platform with educational content and a direct invitation to work with you every week.'},pod:{t:'Pinterest is your most powerful discovery tool',d:'Print on demand lives and dies by visual discovery. If you are not on Pinterest consistently, you are leaving significant traffic on the table. Create five pins per product and let the platform do the work.'},service:{t:'Your existing network is your first audience',d:'Service businesses often grow fastest through direct outreach and referrals. Identify ten people in your existing network who could use your service or refer someone who does.'}},
+  'Pricing':{digital:{t:'Your price may be working against your perceived value',d:'If your price is too low, buyers may question the quality. If it is too high without strong social proof, they hesitate. Audit your price ladder and make sure you have an entry point that is an easy yes before the bigger purchase.'},coaching:{t:'Your price needs to match the transformation you deliver',d:'Underpriced coaching repels the serious buyer and attracts the skeptical one. Price based on the outcome, not your comfort level. If you help someone generate income, your price should reflect the value of that result.'},pod:{t:'Check your margins and your positioning',d:'POD pricing needs to balance profitability with market expectations. Research comparable products and make sure your price reflects quality. A premium price needs premium presentation to support it.'},service:{t:'Package your services so pricing is clear and confident',d:'Hourly rates create friction. Named packages with defined scopes and set prices are easier for buyers to say yes to and easier for you to present with confidence.'}},
+  'Conversion':{digital:{t:'You are losing buyers at the decision point',d:'People are interested but not completing the purchase. Your sales page, checkout process, or follow-up system has a gap in it. Audit each step a buyer takes from first click to purchase and remove every point of friction you find.'},coaching:{t:'Your discovery call or booking process may be the issue',d:'If you are getting interest but not bookings, look at what happens between first contact and the signed agreement. The path to yes needs to be simple, clear, and require as few steps as possible.'},pod:{t:'Your product pages need stronger conversion elements',d:'Great mockups, specific descriptions, size guides, and social proof all increase conversion in POD shops. Review your top three products and upgrade the presentation before doing anything else.'},service:{t:'Add a follow-up system for warm leads',d:'Most service sales happen on the third to fifth touchpoint. If you are not following up with people who showed interest, you are walking away from money that is already waiting.'}}
+};
+
+function chkNm(){nm=document.getElementById('nm').value.trim();document.getElementById('b0').disabled=nm.length<2;}
+function pickO(el,t){document.querySelectorAll('.ob').forEach(b=>b.classList.remove('sel'));el.classList.add('sel');S.ot=t;chkO();}
+function chkO(){var d=document.getElementById('od').value.trim();document.getElementById('b1').disabled=!(S.ot&&d.length>10);}
+function pickC(el,f,v,r){document.querySelectorAll('#'+r+' .cb').forEach(b=>b.classList.remove('sel'));el.classList.add('sel');S[f]=v;chkQ1();}
+function chkQ1(){var t=document.getElementById('td').value.trim();document.getElementById('b2').disabled=!(S.oc>0&&S.pr2>0&&t.length>5);}
+function pickA(el,f,v,c){document.querySelectorAll('#'+c+' .op').forEach(b=>b.classList.remove('sel'));el.classList.add('sel');S[f]=v;chkQ2();chkQ3();}
+function chkQ2(){var v=document.getElementById('vd').value.trim();document.getElementById('b3').disabled=!(S.mg>0&&S.vi>0&&v.length>5);}
+function chkQ3(){var v=document.getElementById('cd').value.trim();if(document.getElementById('b4'))document.getElementById('b4').disabled=!(S.cv>0&&S.fu>0&&v.length>5);}
+function chkQ4(){var g=document.getElementById('gd').value.trim();var w=document.getElementById('wd').value.trim();document.getElementById('b5').disabled=!(g.length>5&&w.length>5);}
+
+function build(){
+  var sc={'Offer Clarity':Math.round((S.oc/5)*100),'Pricing':Math.round((S.pr2/5)*100),'Messaging':Math.round((S.mg/4)*100),'Visibility':Math.round((S.vi/4)*100),'Conversion':Math.round(((S.cv+S.fu)/8)*100)};
+  gap=Object.keys(sc).reduce((a,b)=>sc[a]<sc[b]?a:b);
+  document.getElementById('rt').textContent=nm+', here is your Sales Gap Report';
+  document.getElementById('rs').textContent='Based on everything you shared, here is exactly where to focus first.';
+  var ot=document.getElementById('od').value.trim();
+  var tt=document.getElementById('td').value.trim();
+  var wt=document.getElementById('wd').value.trim();
+  var r='<div class="rfb"><h3>What you told us</h3><div class="sb"><div class="sl2">Your offer</div><p>'+ot+'</p></div><div class="sb"><div class="sl2">What you have tried</div><p>'+tt+'</p></div><div class="sb"><div class="sl2">Why consistent sales would matter</div><p>'+wt+'</p></div></div>';
+  document.getElementById('rf').innerHTML=r;
+  var sh='';
+  Object.keys(sc).forEach(function(k){var s=sc[k];var c=s<40?'fd':s<70?'fw':'fo';sh+='<div class="gr"><div class="gt"><span class="gn">'+k+'</span><span class="gp">'+s+'%</span></div><div class="gtr"><div class="gf '+c+'" style="width:'+s+'%"></div></div></div>';});
+  document.getElementById('sd').innerHTML=sh;
+  var gd={'Offer Clarity':'Your offer exists but people cannot quickly understand what it does or who it is for. The problem is not your product — it is how it is being described and positioned.','Pricing':'Your pricing may be creating hesitation. It is either misaligned with your audience\'s expectations or not supported by enough perceived value to justify the purchase.','Messaging':'Your marketing is not connecting with the pain your audience is already feeling. The words you are using may be describing your offer instead of speaking to her problem.','Visibility':'Your offer is not being seen enough, often enough, by the right people. Consistency and platform strategy are the gaps holding your sales back.','Conversion':'People are interested but not completing the purchase. Something in your sales path — your page, your checkout, or your follow-up — is losing buyers before they finish.'};
+  document.getElementById('pt').textContent=gap+' is your primary gap, '+nm;
+  document.getElementById('pd').textContent=gd[gap];
+  var ph='';
+  pt=nm+'\'s 30-Day Fix-It Plan\nPrimary Gap: '+gap+'\n\n';
+  PL[gap].forEach(function(w){ph+='<div class="pw"><div class="pwl">'+w.w+'</div><div class="pwt">'+w.t+'</div><div class="pwd">'+w.d+'</div><div class="pwa">'+w.a+'</div></div>';pt+=w.w+': '+w.t+'\n'+w.d+'\n'+w.a+'\n\n';});
+  document.getElementById('plt').textContent=nm+'\'s 30-Day Fix-It Plan';
+  document.getElementById('pld').innerHTML=ph;
+  var otp=S.ot||'digital';
+  var rec=PR[gap][otp];
+  document.getElementById('post').textContent=rec.t;
+  document.getElementById('posd').textContent=rec.d;
+  pt+='Positioning Recommendation\n'+rec.t+'\n'+rec.d;
+  var tl='';
+  TR[gap].forEach(function(t,i){tl+='<span class="tp" onclick="showT('+i+')">'+t.n+'</span>';});
+  document.getElementById('tps').innerHTML=tl;
+  document.getElementById('ctap').textContent='You just identified your primary gap, '+nm+'. Drop your questions in the community or copy your full plan to take it anywhere you work.';
+  go('s6');pr(6,6);
+}
+
+var ai=-1;
+function showT(i){
+  var m=document.getElementById('tmd');
+  if(ai===i){m.classList.remove('on');ai=-1;return;}
+  var t=TR[gap][i];
+  document.getElementById('tmt').textContent=t.n;
+  document.getElementById('tmd2').textContent=t.d;
+  document.getElementById('tme').textContent=t.e;
+  m.classList.add('on');ai=i;
+}
+
+function doCopy(){
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(pt).then(showCfm).catch(function(){fb();});}else{fb();}
+}
+function fb(){var ta=document.createElement('textarea');ta.value=pt;ta.style.cssText='position:fixed;opacity:0';document.body.appendChild(ta);ta.focus();ta.select();try{document.execCommand('copy');showCfm();}catch(e){}document.body.removeChild(ta);}
+function showCfm(){var el=document.getElementById('cfm');el.classList.add('on');setTimeout(function(){el.classList.remove('on');},4000);}
+
+function go(id){document.querySelectorAll('.sc').forEach(s=>s.classList.remove('on'));document.getElementById(id).classList.add('on');window.scrollTo(0,0);}
+function pr(s,t){var p=Math.round((s/t)*100);document.getElementById('pf').style.width=p+'%';document.getElementById('pl').textContent='Step '+s+' of '+t;}
+function reset(){S={ot:null,oc:0,pr2:0,mg:0,vi:0,cv:0,fu:0};nm='';gap='';pt='';document.querySelectorAll('.op,.cb,.ob').forEach(b=>b.classList.remove('sel'));document.querySelectorAll('.ta,.ni').forEach(f=>f.value='');document.getElementById('b0').disabled=true;document.getElementById('b1').disabled=true;document.getElementById('b2').disabled=true;document.getElementById('b3').disabled=true;document.getElementById('tmd').classList.remove('on');document.getElementById('cfm').classList.remove('on');go('s0');pr(0,6);}
+</script>
