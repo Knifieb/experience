@@ -10,7 +10,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
 <style>
 * { box-sizing: border-box; margin: 0; padding: 0; }
-body { font-family: 'Poppins', sans-serif; background: #F0EDE8; }
+body { font-family: 'Poppins', sans-serif; background: #F5F5F5; }
 </style>
 </head>
 <body>
@@ -181,10 +181,27 @@ function ExperienceQuiz() {
     else set({ screen: "intro" });
   };
 
-  const showResults = () => {
+  const showResults = async () => {
     if (!state.name.trim() || !state.email.trim()) return;
+    set({ submitting: true });
     const profile = getProfile(state.answers);
-    set({ profile, screen: "results" });
+    try {
+      await fetch("https://api.systeme.io/api/contacts", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "X-API-Key": "uguo9ncgmjknv7xa4ii1kez66j5w6i4rhbv83gn701b9eq4o05lvyoao6x4gyy9f",
+        },
+        body: JSON.stringify({
+          email: state.email.trim(),
+          firstName: state.name.trim(),
+          fields: [{ slug: "quiz_result", value: profile }],
+        }),
+      });
+    } catch (e) {
+      console.error("Systeme.io sync error:", e);
+    }
+    set({ profile, screen: "results", submitting: false });
   };
 
   const reset = () => {
@@ -196,26 +213,28 @@ function ExperienceQuiz() {
   const profile = state.profile ? PROFILES[state.profile] : null;
 
   const c = {
-    cream: "#F0EDE8", sage: "#8A9E8C", brown: "#3D1C02",
-    taupe: "#C4A882", offwhite: "#FAF8F5",
-    muted: "#A89880", border: "#E0D9D1", light: "#EDE8E2",
+    cream: "#FFFFFF", sage: "#E8007D", brown: "#1A1A1A",
+    taupe: "#6B2D8B", offwhite: "#FFFFFF",
+    muted: "#6B6B6B", border: "#E8E8E8", light: "#F5F5F5",
+    pink: "#E8007D", lime: "#C8E832", purple: "#6B2D8B",
+    charcoal: "#2C2C2C",
   };
 
   const S = {
-    wrap: { minHeight: "100vh", background: c.cream, fontFamily: "'Poppins', sans-serif", display: "flex", flexDirection: "column", alignItems: "center", padding: "0 16px 80px" },
+    wrap: { minHeight: "100vh", background: "#F5F5F5", fontFamily: "'Poppins', sans-serif", display: "flex", flexDirection: "column", alignItems: "center", padding: "0 16px 80px" },
     inner: { width: "100%", maxWidth: 620 },
-    brandBar: { width: "100%", maxWidth: 620, paddingTop: 36, paddingBottom: 20, marginBottom: 8 },
-    brandLabel: { fontFamily: "'Lora', serif", fontSize: 13, color: c.taupe, letterSpacing: "0.06em" },
-    card: { background: c.offwhite, borderRadius: 20, padding: "40px 44px", boxShadow: "0 4px 32px rgba(61,28,2,0.08)", marginBottom: 16 },
-    eyebrow: { fontSize: 11, letterSpacing: "0.18em", textTransform: "uppercase", color: c.sage, fontWeight: 700, marginBottom: 12 },
-    btn: { background: c.brown, color: c.offwhite, border: "none", borderRadius: 12, padding: "15px 32px", fontSize: 14, fontWeight: 700, fontFamily: "'Poppins', sans-serif", cursor: "pointer", letterSpacing: "0.04em", width: "100%" },
-    btnOutline: { background: "transparent", color: c.brown, border: `2px solid ${c.brown}`, borderRadius: 12, padding: "13px 28px", fontSize: 14, fontWeight: 700, fontFamily: "'Poppins', sans-serif", cursor: "pointer", width: "100%" },
+    brandBar: { width: "100%", maxWidth: 620, paddingTop: 36, paddingBottom: 20, marginBottom: 8, display: "flex", alignItems: "center", gap: 10 },
+    brandLabel: { fontFamily: "'Poppins', sans-serif", fontSize: 13, fontWeight: 700, color: c.pink, letterSpacing: "0.08em", textTransform: "uppercase" },
+    card: { background: "#FFFFFF", borderRadius: 16, padding: "40px 44px", boxShadow: "0 2px 16px rgba(0,0,0,0.07)", marginBottom: 16 },
+    eyebrow: { fontSize: 11, letterSpacing: "0.2em", textTransform: "uppercase", color: c.pink, fontWeight: 700, marginBottom: 12 },
+    btn: { background: c.pink, color: "#FFFFFF", border: "none", borderRadius: 10, padding: "16px 32px", fontSize: 14, fontWeight: 700, fontFamily: "'Poppins', sans-serif", cursor: "pointer", letterSpacing: "0.04em", width: "100%" },
+    btnOutline: { background: "transparent", color: c.pink, border: `2px solid ${c.pink}`, borderRadius: 10, padding: "14px 28px", fontSize: 14, fontWeight: 700, fontFamily: "'Poppins', sans-serif", cursor: "pointer", width: "100%" },
     btnGhost: { background: "transparent", color: c.muted, border: `1px solid ${c.border}`, borderRadius: 8, padding: "7px 16px", fontSize: 12, fontWeight: 600, fontFamily: "'Poppins', sans-serif", cursor: "pointer" },
-    input: { width: "100%", padding: "14px 18px", borderRadius: 12, border: `2px solid ${c.border}`, background: c.cream, fontSize: 15, fontFamily: "'Poppins', sans-serif", color: c.brown, outline: "none", boxSizing: "border-box" },
+    input: { width: "100%", padding: "14px 18px", borderRadius: 10, border: `2px solid ${c.border}`, background: "#F9F9F9", fontSize: 15, fontFamily: "'Poppins', sans-serif", color: c.brown, outline: "none", boxSizing: "border-box" },
     optionBtn: (selected) => ({
-      width: "100%", textAlign: "left", padding: "16px 20px", borderRadius: 12,
-      border: selected ? `2px solid ${c.brown}` : `2px solid ${c.border}`,
-      background: selected ? c.cream : "transparent",
+      width: "100%", textAlign: "left", padding: "16px 20px", borderRadius: 10,
+      border: selected ? `2px solid ${c.pink}` : `2px solid ${c.border}`,
+      background: selected ? "#FFF0F7" : "#FFFFFF",
       color: c.brown, fontSize: 14, fontFamily: "'Poppins', sans-serif",
       cursor: "pointer", fontWeight: selected ? 600 : 400, lineHeight: 1.6,
       transition: "all 0.15s ease", marginBottom: 10,
@@ -231,14 +250,14 @@ function ExperienceQuiz() {
         <div style={S.brandBar}><p style={S.brandLabel}>The Burks Collective</p></div>
         <div style={{ ...S.inner }}>
           <div style={{ ...S.card, textAlign: "center" }}>
-            <p style={{ ...S.eyebrow, textAlign: "center" }}>Free Quiz</p>
+            <div style={{ display: "inline-block", background: "#C8E832", borderRadius: 6, padding: "4px 14px", marginBottom: 16 }}><p style={{ fontSize: 11, letterSpacing: "0.2em", textTransform: "uppercase", color: "#1A1A1A", fontWeight: 800, margin: 0 }}>Free Quiz</p></div>
             <h1 style={{ fontFamily: "'Lora', serif", fontSize: 28, fontWeight: 700, color: c.brown, lineHeight: 1.3, margin: "0 0 4px" }}>
               From Experience to Income
             </h1>
-            <p style={{ fontFamily: "'Lora', serif", fontSize: 18, fontWeight: 600, color: c.taupe, fontStyle: "italic", margin: "0 0 20px", lineHeight: 1.4 }}>
+            <p style={{ fontFamily: "'Lora', serif", fontSize: 18, fontWeight: 600, color: c.purple, fontStyle: "italic", margin: "0 0 20px", lineHeight: 1.4 }}>
               Find Your Starting Point
             </p>
-            <p style={{ fontSize: 15, color: "#6b5a4e", lineHeight: 1.8, marginBottom: 12 }}>
+            <p style={{ fontSize: 15, color: "#2C2C2C", lineHeight: 1.8, marginBottom: 12 }}>
               7 questions. Less than 3 minutes. A result that tells you exactly where you are, what is keeping you stuck, and what to do first.
             </p>
             <p style={{ fontSize: 13, color: c.muted, lineHeight: 1.7, marginBottom: 32 }}>
@@ -255,7 +274,7 @@ function ExperienceQuiz() {
             <button style={S.btn} onClick={() => set({ screen: "quiz", currentQ: 0 })}>
               Find Out Where I Am
             </button>
-            <p style={{ fontSize: 12, color: c.muted, marginTop: 16 }}>No fluff. No judgment. Just clarity.</p>
+            <p style={{ fontSize: 12, color: c.muted, marginTop: 16 }}></p>
           </div>
         </div>
       </div>
@@ -278,7 +297,7 @@ function ExperienceQuiz() {
               <span>{progress}% complete</span>
             </div>
             <div style={{ height: 4, borderRadius: 4, background: c.light, overflow: "hidden" }}>
-              <div style={{ height: "100%", width: `${progress}%`, background: c.sage, borderRadius: 4, transition: "width 0.3s ease" }} />
+              <div style={{ height: "100%", width: `${progress}%`, background: c.pink, borderRadius: 4, transition: "width 0.3s ease" }} />
             </div>
           </div>
 
@@ -308,19 +327,19 @@ function ExperienceQuiz() {
 
   // EMAIL CAPTURE
   if (state.screen === "capture") {
-    const canSubmit = state.name.trim() && state.email.trim() && state.email.includes("@");
+    const canSubmit = state.name.trim() && state.email.trim() && state.email.includes("@") && !state.submitting;
     return (
       <div style={S.wrap}>
         <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
         <div style={S.brandBar}><p style={S.brandLabel}>The Burks Collective</p></div>
         <div style={S.inner}>
           <div style={{ ...S.card, textAlign: "center" }}>
-            <div style={{ width: 60, height: 60, borderRadius: "50%", background: c.sage, display: "flex", alignItems: "center", justifyContent: "center", margin: "0 auto 20px", fontSize: 24 }}>✓</div>
+            <div style={{ width: 60, height: 60, borderRadius: "50%", background: c.pink, display: "flex", alignItems: "center", justifyContent: "center", margin: "0 auto 20px", fontSize: 24 }}>✓</div>
             <p style={S.eyebrow}>You Are Almost There</p>
             <h2 style={{ fontFamily: "'Lora', serif", fontSize: 24, fontWeight: 700, color: c.brown, lineHeight: 1.4, marginBottom: 12 }}>
               Your results are ready.
             </h2>
-            <p style={{ fontSize: 14, color: "#6b5a4e", lineHeight: 1.7, marginBottom: 28 }}>
+            <p style={{ fontSize: 14, color: "#2C2C2C", lineHeight: 1.7, marginBottom: 28 }}>
               Enter your name and email to see your profile and receive your personalized next steps guide straight to your inbox.
             </p>
             <div style={{ textAlign: "left" }}>
@@ -334,7 +353,7 @@ function ExperienceQuiz() {
               disabled={!canSubmit}
               onClick={showResults}
             >
-              Show Me My Results
+              {state.submitting ? "Adding you to the list..." : "Show Me My Results"}
             </button>
             <p style={{ fontSize: 11, color: c.muted, marginTop: 14, lineHeight: 1.6 }}>
               Your information will never be shared or sold. You will receive your results and may hear from The Burks Collective. You can unsubscribe at any time.
@@ -354,17 +373,17 @@ function ExperienceQuiz() {
         <div style={S.inner}>
 
           {/* Profile Hero */}
-          <div style={{ ...S.card, background: c.brown, textAlign: "center", marginBottom: 16 }}>
-            <p style={{ fontSize: 11, letterSpacing: "0.18em", textTransform: "uppercase", color: c.taupe, fontWeight: 700, marginBottom: 12 }}>
+          <div style={{ ...S.card, background: "#1A1A1A", textAlign: "center", marginBottom: 16 }}>
+            <p style={{ fontSize: 11, letterSpacing: "0.18em", textTransform: "uppercase", color: c.purple, fontWeight: 700, marginBottom: 12 }}>
               {state.name}, you are
             </p>
             <div style={{ width: 56, height: 56, borderRadius: "50%", background: profile.color, display: "flex", alignItems: "center", justifyContent: "center", margin: "0 auto 16px", fontSize: 22, color: c.offwhite }}>
               {profile.icon}
             </div>
-            <h1 style={{ fontFamily: "'Lora', serif", fontSize: 30, fontWeight: 700, color: c.offwhite, lineHeight: 1.3, margin: "0 0 12px" }}>
+            <h1 style={{ fontFamily: "'Lora', serif", fontSize: 30, fontWeight: 700, color: "#FFFFFF", lineHeight: 1.3, margin: "0 0 12px" }}>
               {profile.type}
             </h1>
-            <p style={{ fontSize: 15, color: c.taupe, fontStyle: "italic", lineHeight: 1.6, margin: 0 }}>
+            <p style={{ fontSize: 15, color: c.purple, fontStyle: "italic", lineHeight: 1.6, margin: 0 }}>
               {profile.tagline}
             </p>
           </div>
@@ -377,25 +396,25 @@ function ExperienceQuiz() {
 
           {/* Stuck and Needs */}
           <div style={{ display: "flex", gap: 12, flexWrap: "wrap" }}>
-            <div style={{ ...S.card, flex: 1, minWidth: 220, borderTop: `4px solid ${c.taupe}` }}>
-              <p style={{ ...S.eyebrow, color: c.taupe }}>Why You Are Stuck</p>
+            <div style={{ ...S.card, flex: 1, minWidth: 220, borderTop: `4px solid ${c.pink}` }}>
+              <p style={{ ...S.eyebrow, color: c.purple }}>Why You Are Stuck</p>
               <p style={{ fontSize: 14, color: c.brown, lineHeight: 1.8, margin: 0 }}>{profile.stuck}</p>
             </div>
-            <div style={{ ...S.card, flex: 1, minWidth: 220, borderTop: `4px solid ${c.sage}` }}>
-              <p style={{ ...S.eyebrow, color: c.sage }}>What You Actually Need</p>
+            <div style={{ ...S.card, flex: 1, minWidth: 220, borderTop: `4px solid ${c.lime}` }}>
+              <p style={{ ...S.eyebrow, color: c.lime }}>What You Actually Need</p>
               <p style={{ fontSize: 14, color: c.brown, lineHeight: 1.8, margin: 0 }}>{profile.needs}</p>
             </div>
           </div>
 
           {/* Toolkit CTA */}
-          <div style={{ ...S.card, background: profile.color, marginBottom: 16 }}>
+          <div style={{ ...S.card, background: "#E8007D", marginBottom: 16 }}>
             <p style={{ fontSize: 11, letterSpacing: "0.18em", textTransform: "uppercase", color: "rgba(250,248,245,0.75)", fontWeight: 700, marginBottom: 10 }}>Your Next Step Inside the Toolkit</p>
             <p style={{ fontSize: 15, color: c.offwhite, lineHeight: 1.8, marginBottom: 24 }}>{profile.toolkitEntry}</p>
             <a
-              href="https://theburkscollective.systeme.io/toolkit"
+              href="https://www.knifieburks.com/products/courses/view/1193659"
               target="_blank"
               rel="noopener noreferrer"
-              style={{ display: "block", background: c.offwhite, color: c.brown, borderRadius: 12, padding: "16px 28px", fontSize: 14, fontWeight: 700, fontFamily: "'Poppins', sans-serif", textAlign: "center", textDecoration: "none", letterSpacing: "0.04em" }}
+              style={{ display: "block", background: "#C8E832", color: "#1A1A1A", borderRadius: 10, padding: "16px 28px", fontSize: 14, fontWeight: 700, fontFamily: "'Poppins', sans-serif", textAlign: "center", textDecoration: "none", letterSpacing: "0.04em" }}
             >
               Get From Experience to Income: The Complete Toolkit
             </a>
@@ -407,16 +426,16 @@ function ExperienceQuiz() {
           {/* Other profiles teaser */}
           <div style={{ ...S.card, marginBottom: 16 }}>
             <p style={S.eyebrow}>The Five Profiles</p>
-            <p style={{ fontSize: 13, color: "#6b5a4e", marginBottom: 20, lineHeight: 1.7 }}>
+            <p style={{ fontSize: 13, color: "#2C2C2C", marginBottom: 20, lineHeight: 1.7 }}>
               Every woman who takes this quiz falls into one of these five places. Wherever you are, the toolkit meets you there.
             </p>
             {Object.values(PROFILES).map((p, i) => {
               const isYours = p.type === profile.type;
               return (
                 <div key={i} style={{ display: "flex", gap: 12, alignItems: "center", padding: "11px 0", borderBottom: i < Object.values(PROFILES).length - 1 ? `1px solid ${c.light}` : "none" }}>
-                  <div style={{ width: 28, height: 28, borderRadius: "50%", background: isYours ? p.color : c.light, display: "flex", alignItems: "center", justifyContent: "center", color: isYours ? c.offwhite : c.muted, fontSize: 12, flexShrink: 0 }}>{p.icon}</div>
+                  <div style={{ width: 28, height: 28, borderRadius: "50%", background: isYours ? c.pink : c.light, display: "flex", alignItems: "center", justifyContent: "center", color: isYours ? "#FFFFFF" : c.muted, fontSize: 12, flexShrink: 0 }}>{p.icon}</div>
                   <p style={{ fontSize: 13, fontWeight: isYours ? 700 : 400, color: isYours ? c.brown : c.muted, margin: 0 }}>
-                    {p.type} {isYours && <span style={{ fontSize: 11, background: c.sage, color: c.offwhite, borderRadius: 6, padding: "2px 8px", marginLeft: 6, fontWeight: 700 }}>You</span>}
+                    {p.type} {isYours && <span style={{ fontSize: 11, background: c.pink, color: "#FFFFFF", borderRadius: 6, padding: "2px 8px", marginLeft: 6, fontWeight: 700 }}>You</span>}
                   </p>
                 </div>
               );
